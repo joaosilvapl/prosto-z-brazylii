@@ -125,11 +125,49 @@
   .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
   .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.45rem}
   .price-label{font-size:.8rem;color:var(--muted);font-weight:600}
-  .deposit{display:flex;flex-direction:column;gap:1px;background:var(--yellow-soft);border-radius:11px;padding:9px 12px;font-size:.9rem}
-  .deposit b{white-space:nowrap}
-  .deposit span{color:var(--muted);white-space:nowrap}
+  .pay-note{display:flex;flex-direction:column;gap:1px;background:var(--yellow-soft);border-radius:11px;padding:9px 12px;font-size:.9rem}
+  .pay-note span{color:var(--muted)}
   .card .btn{width:100%;margin-top:6px}
   .grid-note{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
+
+  /* suggestion form */
+  .suggest{display:grid;gap:34px;align-items:start}
+  @media(min-width:900px){.suggest{grid-template-columns:.9fr 1.1fr}}
+  .suggest .sec-head{margin-bottom:18px}
+  .idea-label{font-weight:700;font-size:.92rem;margin-bottom:10px}
+  .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .ideas button{
+    font:inherit;font-size:.92rem;font-weight:600;color:var(--green);
+    background:var(--green-soft);border:1px solid transparent;border-radius:999px;
+    padding:9px 15px;cursor:pointer;min-height:44px;
+  }
+  .ideas button:hover{border-color:var(--green)}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  @media(max-width:560px){.form-card{padding:20px}}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:700;font-size:.97rem;margin-bottom:7px}
+  .field .hint{font-size:.88rem;color:var(--muted);margin-top:6px}
+  .field input[type="text"],.field input[type="email"],.field textarea{
+    width:100%;font:inherit;color:var(--ink);background:var(--bg);
+    border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;
+  }
+  .field textarea{resize:vertical;min-height:96px}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .field input[aria-invalid="true"]{border-color:#c0392b}
+  .consent{display:flex;gap:11px;align-items:flex-start;margin:4px 0 20px;cursor:pointer;font-size:.96rem}
+  .consent input{width:21px;height:21px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+  .form-card .btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .form-card .btn[disabled]{opacity:.65;cursor:wait}
+  .form-error{display:none;background:#fdecea;color:#8c1d12;border-radius:12px;padding:12px 14px;font-size:.94rem;margin-bottom:16px}
+  @media (prefers-color-scheme: dark){.form-error{background:#3d1712;color:#ffb4a6}}
+  .form-error.show{display:block}
+  .form-fallback{display:none;background:var(--yellow-soft);border-radius:12px;padding:14px 16px;font-size:.95rem;margin-top:16px}
+  .form-fallback.show{display:block}
+  .form-fallback a{font-weight:700}
+  .form-success{display:none;background:var(--green-soft);border-radius:16px;padding:26px;text-align:center}
+  .form-success.show{display:block}
+  .form-success h3{font-size:1.3rem;margin-bottom:8px}
+  .form-success p{color:var(--muted)}
 
   /* why */
   .why{display:grid;gap:34px;align-items:center}
@@ -187,6 +225,7 @@
     <nav aria-label="Nawigacja">
       <a href="#jak">Jak to działa</a>
       <a href="#produkty">Produkty</a>
+      <a href="#propozycja">Zaproponuj</a>
       <a href="#faq">FAQ</a>
       <a class="cta" href="#produkty">Kup przez Allegro</a>
     </nav>
@@ -267,7 +306,59 @@
         <p>Typowe brazylijskie produkty, które Polacy pokochali na wakacjach — a w Polsce trudno je dostać. Ceny są orientacyjne; płatność jednorazowo przez Allegro.</p>
       </div>
       <div class="grid" id="product-grid"></div>
-      <p class="grid-note">Linki do ofert Allegro pojawią się przy starcie sprzedaży.</p>
+      <p class="grid-note">Linki do ofert Allegro pojawią się przy starcie sprzedaży. Nie ma tu produktu, którego szukasz? <a href="#propozycja"><strong>Zaproponuj go poniżej.</strong></a></p>
+    </div>
+  </section>
+
+  <!-- PROPOZYCJA PRODUKTU -->
+  <section id="propozycja">
+    <div class="wrap suggest">
+      <div>
+        <div class="sec-head">
+          <h2>Zaproponuj produkt z Brazylii</h2>
+          <p>Nie ma na liście czegoś, co kochasz z Brazylii? Napisz nam — postaramy się to sprowadzić. Im dokładniej opiszesz produkt (marka, smak, rozmiar albo link), tym łatwiej będzie nam go znaleźć.</p>
+        </div>
+        <p class="idea-label">Szukasz inspiracji? Kliknij pomysł:</p>
+        <ul class="ideas">
+          <li><button type="button" data-idea="Farofa pronta (prażona mąka z manioku)">Farofa pronta</button></li>
+          <li><button type="button" data-idea="Mieszanka do pão de queijo">Pão de queijo</button></li>
+          <li><button type="button" data-idea="Açaí (mrożona pulpa)">Açaí</button></li>
+          <li><button type="button" data-idea="Kosmetyki brazylijskie (np. z olejkiem açaí)">Kosmetyki z açaí</button></li>
+          <li><button type="button" data-idea="Koszulka reprezentacji Brazylii">Koszulka reprezentacji</button></li>
+          <li><button type="button" data-idea="Cachaça (do caipirinhi)">Cachaça</button></li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <form id="suggest-form" novalidate>
+          <div class="form-error" id="form-error" role="alert"></div>
+          <div class="field">
+            <label for="f-produkt">Jaki produkt z Brazylii chcesz zobaczyć w sklepie? *</label>
+            <input type="text" id="f-produkt" name="produkt" required maxlength="200"
+                   placeholder="Np. farofa pronta Yoki, 500 g" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-opis">Link lub opis (opcjonalnie)</label>
+            <textarea id="f-opis" name="link_opis" maxlength="2000"
+                      placeholder="Link do produktu albo szczegóły: marka, smak, rozmiar, ilość…"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-email">Twój e-mail (opcjonalnie)</label>
+            <input type="email" id="f-email" name="email" maxlength="200"
+                   placeholder="twoj@email.pl" autocomplete="email">
+            <p class="hint">Tylko po to, żebyśmy mogli napisać, gdy produkt będzie dostępny.</p>
+          </div>
+          <label class="consent" for="f-zgoda">
+            <input type="checkbox" id="f-zgoda" name="zgoda" required>
+            <span>Wyrażam zgodę na kontakt w sprawie mojej propozycji. *</span>
+          </label>
+          <button type="submit" class="btn btn-primary" id="f-submit">Wyślij propozycję</button>
+          <div class="form-fallback" id="form-fallback"></div>
+        </form>
+        <div class="form-success" id="form-success" role="status">
+          <h3>Dziękujemy!</h3>
+          <p>Twoja propozycja trafiła do nas. Jeśli produkt da się sprowadzić, napiszemy do Ciebie.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -422,7 +513,7 @@ PRODUCTS.forEach(function(p){
       '<p class="desc">' + p.desc + '</p>' +
       '<div class="price-row"><span class="price">' + p.price + ' zł</span>' +
       '<span class="price-label">cena orientacyjna, cło w cenie</span></div>' +
-      '<div class="deposit"><span>Płatność jednorazowo przez <b>Allegro</b></span><span>rezygnacja w każdej chwili przed wysyłką</span></div>' +
+      '<div class="pay-note"><span>Płatność jednorazowo przez <b>Allegro</b></span><span>rezygnacja w każdej chwili przed wysyłką</span></div>' +
       '<a class="btn btn-primary order-btn" href="#">Kup przez Allegro</a>' +
     '</div>';
   grid.appendChild(card);
@@ -437,6 +528,103 @@ document.querySelectorAll(".order-btn").forEach(function(btn){
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3600);
+  });
+});
+
+/* Formularz propozycji produktu */
+var suggestForm = document.getElementById("suggest-form");
+var fProdukt = document.getElementById("f-produkt");
+var fOpis = document.getElementById("f-opis");
+var fEmail = document.getElementById("f-email");
+var fZgoda = document.getElementById("f-zgoda");
+var fSubmit = document.getElementById("f-submit");
+var formError = document.getElementById("form-error");
+var formFallback = document.getElementById("form-fallback");
+var formSuccess = document.getElementById("form-success");
+var CONTACT_EMAIL = "joao@joaosilvacoaching.pl";
+
+document.querySelectorAll(".ideas button").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    fProdukt.value = chip.getAttribute("data-idea");
+    fProdukt.removeAttribute("aria-invalid");
+    formError.classList.remove("show");
+    fProdukt.focus();
+  });
+});
+
+function showFormError(msg){
+  formError.textContent = msg;
+  formError.classList.add("show");
+}
+
+function showMailtoFallback(){
+  var subject = "Propozycja produktu — Prosto z Brazylii";
+  var lines = [
+    "Produkt: " + fProdukt.value.trim(),
+    "Link lub opis: " + (fOpis.value.trim() || "—"),
+    "E-mail zwrotny: " + (fEmail.value.trim() || "—"),
+    "Zgoda na kontakt w sprawie propozycji: tak"
+  ];
+  var href = "mailto:" + CONTACT_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(lines.join("\n"));
+  formFallback.innerHTML =
+    "Nie udało się wysłać formularza. Możesz wysłać propozycję e-mailem: " +
+    '<a href="' + href + '">wyślij na ' + CONTACT_EMAIL + "</a> " +
+    "(treść uzupełni się automatycznie).";
+  formFallback.classList.add("show");
+}
+
+suggestForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  formError.classList.remove("show");
+  formFallback.classList.remove("show");
+  fProdukt.removeAttribute("aria-invalid");
+  fEmail.removeAttribute("aria-invalid");
+
+  if (!fProdukt.value.trim()){
+    fProdukt.setAttribute("aria-invalid", "true");
+    showFormError("Wpisz, jaki produkt z Brazylii chcesz zobaczyć w sklepie.");
+    fProdukt.focus();
+    return;
+  }
+  if (fEmail.value.trim() && !fEmail.checkValidity()){
+    fEmail.setAttribute("aria-invalid", "true");
+    showFormError("Sprawdź adres e-mail — wygląda na niepełny. Możesz też zostawić to pole puste.");
+    fEmail.focus();
+    return;
+  }
+  if (!fZgoda.checked){
+    showFormError("Zaznacz zgodę na kontakt w sprawie Twojej propozycji.");
+    fZgoda.focus();
+    return;
+  }
+
+  fSubmit.disabled = true;
+  fSubmit.textContent = "Wysyłanie…";
+
+  fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      produkt: fProdukt.value.trim(),
+      link_opis: fOpis.value.trim(),
+      email: fEmail.value.trim(),
+      zgoda: "Wyrażam zgodę na kontakt w sprawie mojej propozycji.",
+      _subject: "Propozycja produktu — Prosto z Brazylii",
+      _template: "table"
+    })
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      var ok = res.ok && (data.success === true || data.success === "true");
+      if (!ok) throw new Error("formsubmit");
+      suggestForm.style.display = "none";
+      formSuccess.classList.add("show");
+    });
+  }).catch(function(){
+    fSubmit.disabled = false;
+    fSubmit.textContent = "Wyślij propozycję";
+    showMailtoFallback();
   });
 });
 </script>
